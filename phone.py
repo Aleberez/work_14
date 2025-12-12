@@ -1,37 +1,37 @@
 class Phone:
     def __init__(
         self,
-        brand: str,
-        model: str,
-        price: float,
-        color: str,
-        storage_gb: int,
-        is_in_stock: bool,
+        company: str,
+        name: str,
+        cost: float,
+        colour: str,
+        memory: int,
+        available: bool,
     ) -> None:
-        self.brand: str = brand
-        self.model: str = model
-        self.price: float = price
-        self.color: str = color
-        self.storage_gb: int = storage_gb
-        self.is_in_stock: bool = is_in_stock
+        self.company: str = company
+        self.name: str = name
+        self.cost: float = cost
+        self.colour: str = colour
+        self.memory: int = memory
+        self.available: bool = available
 
     def get_full_name(self) -> str:
-        return f"{self.brand} {self.model}"
+        return f"{self.company} {self.name}"
 
     def apply_discount(self, discount_percent: float) -> None:
         if discount_percent < 0 or discount_percent > 100:
             raise ValueError("Discount must be between 0 and 100")
-        discount_amount = self.price * discount_percent / 100
-        self.price = round(self.price - discount_amount, 2)
+        discount_amount = self.cost * discount_percent / 100
+        self.cost = round(self.cost - discount_amount, 2)
 
     def check_availability(self) -> str:
-        return "In stock" if self.is_in_stock else "Out of stock"
+        return "In stock" if self.available else "Out of stock"
 
     def __str__(self) -> str:
-        availability = self.check_availability()
+        stock_status = self.check_availability()
         return (
-            f"{self.brand} {self.model} | {self.color} | "
-            f"{self.storage_gb}GB | ${self.price} | {availability}"
+            f"{self.company} {self.name} | {self.colour} | "
+            f"{self.memory}GB | ${self.cost} | {stock_status}"
         )
 
 
@@ -40,7 +40,7 @@ def test_phone_1():
     assert phone.get_full_name() == "Apple iPhone 15"
     assert phone.check_availability() == "In stock"
     phone.apply_discount(15)
-    assert phone.price == 849.99
+    assert phone.cost == 849.99
     print(phone)
 
 
@@ -49,7 +49,7 @@ def test_phone_2():
     assert phone.get_full_name() == "Samsung Galaxy S24"
     assert phone.check_availability() == "In stock"
     phone.apply_discount(0)
-    assert phone.price == 899.99
+    assert phone.cost == 899.99
     print(phone)
 
 
@@ -58,7 +58,7 @@ def test_phone_3():
     assert phone.get_full_name() == "Xiaomi Redmi Note 13"
     assert phone.check_availability() == "Out of stock"
     phone.apply_discount(25)
-    assert phone.price == 224.99
+    assert phone.cost == 224.99
     print(phone)
 
 
